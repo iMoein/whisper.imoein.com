@@ -18,6 +18,10 @@ for(const lang of ['fa','en']){
  assert.ok(!html.includes('/download/v2.4.0/'));
  assert.ok(!html.includes('brew install python ffmpeg'));
  assert.ok(html.includes('2.6.0')&&html.includes('AVFoundation'));
+ assert.equal((html.match(/data-model="/g)||[]).length,9);
+ assert.ok(html.includes('id="community"')&&html.includes('/issues/new')&&html.includes('/fork'));
+ assert.ok(html.includes('ggml-persian-v3-turbo.bin')&&html.includes('model-00001-of-00002.safetensors')&&html.includes('model-00002-of-00002.safetensors'));
+ assert.ok(html.includes('whisper-theme')&&html.includes('whisper-editor-'+lang+'-light.webp'));
  assert.ok(html.includes('href="'+(lang==='fa'?'/en/':'/')+'"'));
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  assert.ok(schema['@graph'].some(n=>n['@type']==='SoftwareApplication'&&n.offers.price===0&&!n.aggregateRating));

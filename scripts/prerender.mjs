@@ -4,8 +4,8 @@ const origin='https://whisper.imoein.com';
 const template=await readFile('dist/index.html','utf8');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const variants={
-fa:{path:'/',dir:'rtl',title:'تبدیل صوت و ویدیو به متن و ویرایش متن | Whisper Local',description:'دانلود رایگان Whisper Local، نرم‌افزار متن‌باز تبدیل صوت و ویدیو به متن فارسی روی مک؛ رونویسی آفلاین، ویرایش متن زمان‌دار و خروجی TXT و SRT.',locale:'fa_IR',name:'Whisper Local — تبدیل صوت و ویدیو به متن'},
-en:{path:'/en/',dir:'ltr',title:'Audio & Video to Text, Transcript Editor for Mac | Whisper Local',description:'Free open-source audio and video transcription software for Apple Silicon Mac. Offline speech to text, timestamped transcript editing, TXT and SRT exports.',locale:'en_US',name:'Whisper Local — Audio and video transcription'}
+fa:{path:'/',dir:'rtl',title:'تبدیل صوت و ویدیو به متن و ویرایش متن | Whisper Local',description:'دانلود رایگان Whisper Local، نرم‌افزار متن‌باز تبدیل صوت و ویدیو به متن فارسی روی مک؛ رونویسی آفلاین، ۹ مدل، بهبود صدا، ویرایش متن زمان‌دار و خروجی TXT و SRT.',locale:'fa_IR',name:'Whisper Local — تبدیل صوت و ویدیو به متن'},
+en:{path:'/en/',dir:'ltr',title:'Audio & Video to Text, Transcript Editor for Mac | Whisper Local',description:'Free open-source audio and video transcription software for Apple Silicon Mac. Offline speech to text with nine models, optional audio enhancement, timestamped editing and TXT/SRT exports.',locale:'en_US',name:'Whisper Local — Audio and video transcription'}
 };
 const links=Object.entries(variants).map(([lang,v])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+v.path+'">').join('\n')+'\n<link rel="alternate" hreflang="x-default" href="'+origin+'/">';
 for(const [lang,v] of Object.entries(variants)){

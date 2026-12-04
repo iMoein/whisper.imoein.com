@@ -29,7 +29,7 @@ for(const lang of ['fa','en']){
  assert.ok(schema['@graph'].some(n=>n['@type']==='SoftwareApplication'&&n.offers.price===0&&!n.aggregateRating));
  assert.ok(schema['@graph'].some(n=>n['@type']==='WebPage'&&n.url===url));
  assert.ok(html.includes(lang==='fa'?'تبدیل صوت و ویدیو به متن':'audio and video transcription'));
- for(const m of html.matchAll(/(?:src|href)="(\/(?:assets|images|fonts)\/[^"]+)"/g))await access('dist'+m[1]);
+ for(const m of html.matchAll(/(?:src|href)="(\/(?:assets|images|fonts)\/[^"]+)"/g))await access('dist'+m[1].split('?')[0]);
  console.log('PASS '+lang+' static content, headings, metadata, hreflang, schema, links and assets');
 }
 assert.match(await readFile('dist/robots.txt','utf8'),/Sitemap: https:\/\/whisper.imoein.com\/sitemap.xml/);

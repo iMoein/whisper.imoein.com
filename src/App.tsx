@@ -68,7 +68,7 @@ export default function App({lang='fa'}:{lang?:Lang}){
 const c=copy[lang];const release=useRelease();const {theme,dark,choose}=useTheme();const [themeOpen,setThemeOpen]=useState(false);const mode=dark?"dark":"light";const t=(f:string,e:string)=>lang==="fa"?f:e;const [tab,setTab]=useState(0);const [lightbox,setLightbox]=useState<string|null>(null);const [mobile,setMobile]=useState(false);const dialog=useRef<HTMLDialogElement>(null);const closeRef=useRef<HTMLButtonElement>(null);
 
 useEffect(()=>{if(lightbox){dialog.current?.showModal();closeRef.current?.focus()}else{dialog.current?.close()}},[lightbox]);
-const anchors=['features','screenshots','models','download'];const screenshot=(name:string)=>img('whisper-'+name+'-'+lang+'-'+mode+'.webp');const thumbnail=(url:string)=>url.replace(/\.webp$/,'-sm.webp');const screen=screenshot(screens[tab]);const readme=repo+'/blob/main/'+(lang==='fa'?'README.fa.md':'README.md');const alternate=lang==='fa'?'/en/':'/';
+const anchors=['features','screenshots','models','download'];const screenshot=(name:string)=>img('whisper-'+name+'-'+lang+'-'+mode+'.webp?v=280-clean');const thumbnail=(url:string)=>url.replace(/\.webp(?=\?|$)/,'-sm.webp');const screen=screenshot(screens[tab]);const readme=repo+'/blob/main/'+(lang==='fa'?'README.fa.md':'README.md');const alternate=lang==='fa'?'/en/':'/';
 const downloadButton=(className='primary')=><a className={'button '+className} href={release.download}><ArrowDownToLine size={19}/>{release.download===release.url?c.fallback:c.download}</a>;
 return <>
 <a className="skip" href="#main">{lang==='fa'?'رفتن به محتوا':'Skip to content'}</a>

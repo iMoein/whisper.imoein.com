@@ -16,6 +16,8 @@ for(const lang of ['fa','en']){
  assert.ok(html.includes('id="features"')&&html.includes('id="download"')&&html.includes('id="models"'));
  assert.ok(html.includes('https://github.com/iMoein/whisper-local/releases/latest'));
  assert.ok(!html.includes('/download/v2.4.0/'));
+ assert.ok(!html.includes('brew install python ffmpeg'));
+ assert.ok(html.includes('2.6.0')&&html.includes('AVFoundation'));
  assert.ok(html.includes('href="'+(lang==='fa'?'/en/':'/')+'"'));
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  assert.ok(schema['@graph'].some(n=>n['@type']==='SoftwareApplication'&&n.offers.price===0&&!n.aggregateRating));

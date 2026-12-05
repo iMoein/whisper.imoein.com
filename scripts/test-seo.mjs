@@ -20,13 +20,14 @@ for(const lang of ['fa','en']){
  assert.ok(html.includes('2.6.0')&&html.includes('AVFoundation'));
  assert.equal((html.match(/data-model="/g)||[]).length,9);
  assert.ok(html.includes('DeepFilterNet 3')&&html.includes('Hybrid'));
+ assert.ok(html.includes('id="adaptive"')&&html.includes('SQLite')&&html.includes('v2.12.0')&&html.includes('WER/CER'));
  assert.ok(html.includes('id="community"')&&html.includes('/issues/new')&&html.includes('/fork'));
  assert.ok(html.includes('ggml-persian-v3-turbo.bin')&&html.includes('model-00001-of-00002.safetensors')&&html.includes('model-00002-of-00002.safetensors'));
  assert.ok(html.includes('whisper-theme')&&html.includes('whisper-editor-'+lang+'-light.webp')&&html.includes('whisper-editor-'+lang+'-light-sm.webp'));
- for(const theme of ['light','dark'])for(const name of ['editor','models','enhancement-settings','enhancement','monitor','settings']){await access('dist/images/whisper-'+name+'-'+lang+'-'+theme+'.webp');if(name!=='enhancement')await access('dist/images/whisper-'+name+'-'+lang+'-'+theme+'-sm.webp');}
+ for(const theme of ['light','dark'])for(const name of ['editor','welcome','review','adaptive','models','enhancement-settings','enhancement','monitor','settings']){await access('dist/images/whisper-'+name+'-'+lang+'-'+theme+'.webp');await access('dist/images/whisper-'+name+'-'+lang+'-'+theme+'-sm.webp');}
  assert.ok(html.includes('href="'+(lang==='fa'?'/en/':'/')+'"'));
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
- assert.ok(schema['@graph'].some(n=>n['@type']==='SoftwareApplication'&&n.offers.price===0&&!n.aggregateRating));
+ assert.ok(schema['@graph'].some(n=>n['@type']==='SoftwareApplication'&&n.offers.price===0&&n.softwareVersion==='2.12.0'&&n.screenshot.length===9&&!n.aggregateRating));
  assert.ok(schema['@graph'].some(n=>n['@type']==='WebPage'&&n.url===url));
  assert.ok(html.includes(lang==='fa'?'تبدیل صوت و ویدیو به متن':'audio and video transcription'));
  for(const m of html.matchAll(/(?:src|href)="(\/(?:assets|images|fonts)\/[^"]+)"/g))await access('dist'+m[1].split('?')[0]);
@@ -36,4 +37,5 @@ assert.match(await readFile('dist/robots.txt','utf8'),/Sitemap: https:\/\/whispe
 const sitemap=await readFile('dist/sitemap.xml','utf8');assert.ok(sitemap.includes('<loc>'+root+'/</loc>')&&sitemap.includes('<loc>'+root+'/en/</loc>'));
 assert.match(await readFile('dist/404.html','utf8'),/noindex, follow/);
 assert.equal((await readFile('dist/CNAME','utf8')).trim(),'whisper.imoein.com');
-console.log('PASS robots, sitemap, 404, CNAME');
+assert.equal((sitemap.match(/<image:image>/g)||[]).length,36);
+console.log('PASS robots, bilingual image sitemap (36 images), 404, CNAME');

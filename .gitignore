@@ -7,3 +7,6 @@ dist/
 .preview/
 
 .ssr/
+
+/browser-qa-redesign/
+/node_modules

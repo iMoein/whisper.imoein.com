@@ -13,7 +13,14 @@ for(const lang of ['fa','en']){
  assert.match(html,/name="robots" content="index, follow/);
  assert.match(html,/name="twitter:card" content="summary_large_image"/);
  assert.match(html,/property="og:image:width" content="1200"/);
- assert.ok(html.includes('id="features"')&&html.includes('id="download"')&&html.includes('id="models"'));
+ for(const id of ['features','download','models','screenshots','adaptive','use-cases','privacy','community','faq'])assert.ok(html.includes('id="'+id+'"'),id);
+ assert.equal((html.match(/class="audience-card"/g)||[]).length,4);
+ assert.equal((html.match(/class="screen-link-row"/g)||[]).length,9);
+ assert.equal((html.match(/class="feature-group"/g)||[]).length,3);
+ assert.match(html,/fetchPriority="high"|fetchpriority="high"/i);
+ assert.match(html,/loading="lazy"/);
+ assert.ok(html.includes('vazirmatn-arabic-wght-normal.woff2')===(lang==='fa'));
+ assert.ok(html.includes('href="#adaptive"')&&html.includes('href="#use-cases"')&&html.includes('href="#faq"'));
  assert.ok(html.includes('https://github.com/iMoein/whisper-local/releases/latest'));
  assert.ok(!html.includes('/download/v2.4.0/'));
  assert.ok(!html.includes('brew install python ffmpeg'));
@@ -27,7 +34,7 @@ for(const lang of ['fa','en']){
  for(const theme of ['light','dark'])for(const name of ['editor','welcome','review','adaptive','models','enhancement-settings','enhancement','monitor','settings']){await access('dist/images/whisper-'+name+'-'+lang+'-'+theme+'.webp');await access('dist/images/whisper-'+name+'-'+lang+'-'+theme+'-sm.webp');}
  assert.ok(html.includes('href="'+(lang==='fa'?'/en/':'/')+'"'));
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
- assert.ok(schema['@graph'].some(n=>n['@type']==='SoftwareApplication'&&n.offers.price===0&&n.softwareVersion==='2.12.0'&&n.screenshot.length===9&&!n.aggregateRating));
+ assert.ok(schema['@graph'].some(n=>n['@type']==='SoftwareApplication'&&n.offers.price===0&&n.softwareVersion==='2.12.0'&&n.screenshot.length===9&&n.featureList.length===6&&!n.aggregateRating));
  assert.ok(schema['@graph'].some(n=>n['@type']==='WebPage'&&n.url===url));
  assert.ok(html.includes(lang==='fa'?'تبدیل صوت و ویدیو به متن':'audio and video transcription'));
  for(const m of html.matchAll(/(?:src|href)="(\/(?:assets|images|fonts)\/[^"]+)"/g))await access('dist'+m[1].split('?')[0]);
